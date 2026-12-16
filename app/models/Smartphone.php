@@ -68,11 +68,11 @@ class Smartphone
                             :megapixels)";
         $this->db->query($sql);
         $this->db->bind(':merk', $data['merk'], PDO::PARAM_STR);
-        $this->db->bind(':model', $data['model'], PDO::PARAM_INT);
+        $this->db->bind(':model', $data['model'], PDO::PARAM_STR);
         $this->db->bind(':prijs', $data['prijs'], PDO::PARAM_STR);
         $this->db->bind(':geheugen', $data['geheugen'], PDO::PARAM_INT);
         $this->db->bind(':besturingssysteem', $data['besturingssysteem'], PDO::PARAM_STR);
-        $this->db->bind(':schermgrootte', $data['schermgrootte'], PDO::PARAM_INT);
+        $this->db->bind(':schermgrootte', $data['schermgrootte'], PDO::PARAM_STR);
         $this->db->bind(':releasedatum', $data['releasedatum'], PDO::PARAM_STR);
         $this->db->bind(':megapixels', $data['megapixels'], PDO::PARAM_INT);
 
@@ -98,6 +98,25 @@ class Smartphone
         $this->db->bind(':id', $id, PDO::PARAM_INT);
 
         return $this->db->single();
+    }
+
+    public function update($id, $data)
+    {
+        $sql = 'UPDATE Smartphones SET Merk = :merk, Model = :model, Prijs = :prijs,
+                Geheugen = :geheugen, Besturingssysteem = :besturingssysteem,
+                Schermgrootte = :schermgrootte, Releasedatum = :releasedatum,
+                MegaPixels = :megapixels WHERE Id = :id';
+        $this->db->query($sql);
+        $this->db->bind(':merk', $data['merk'], PDO::PARAM_STR);
+        $this->db->bind(':model', $data['model'], PDO::PARAM_STR);
+        $this->db->bind(':prijs', $data['prijs'], PDO::PARAM_STR);
+        $this->db->bind(':geheugen', $data['geheugen'], PDO::PARAM_INT);
+        $this->db->bind(':besturingssysteem', $data['besturingssysteem'], PDO::PARAM_STR);
+        $this->db->bind(':schermgrootte', $data['schermgrootte'], PDO::PARAM_STR);
+        $this->db->bind(':releasedatum', $data['releasedatum'], PDO::PARAM_STR);
+        $this->db->bind(':megapixels', $data['megapixels'], PDO::PARAM_INT);
+        $this->db->bind(':id', $id, PDO::PARAM_INT);
+        return $this->db->execute();
     }
 }
 

@@ -27,12 +27,6 @@
             <li class="nav-item">
               <a href="<?= URLROOT; ?>/SneakersController/index" class="nav-link">Sneakers</a>
             </li>
-            <li class="nav-item">
-              <a href="<?= URLROOT; ?>/HorlogesController/index" class="nav-link">Horloges</a>
-            </li>
-            <li class="nav-item">
-              <a href="<?= URLROOT; ?>/ZangeressenController/index" class="nav-link">Zangeressen</a>
-            </li>
           </ul>
         </div>
       </div>

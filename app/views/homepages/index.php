@@ -4,6 +4,7 @@
     <div class="row mt-4 d-flex justify-content-center">
         <div class="col-10">
             <h2><?php echo $data['title']; ?></h2>
+            <h2 style="color: red;"><?php echo $data['laatsGebleven']; ?></h2>
             <hr>
         </div>
     </div>
@@ -28,19 +29,17 @@
                 <div class="col-6 mb-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><i class="bi bi-shoe-prints"></i> Sneakers</h5>
+                            <h5 class="card-title"></i> Sneakers</h5>
                             <p class="card-text">Beheer een overzicht van sneakers met merk, model en type.</p>
                             <a href="<?= URLROOT; ?>/SneakersController/index" class="btn btn-primary">Bekijk Sneakers</a>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="row">
                 <div class="col-6 mb-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><i class="bi bi-clock"></i> Horloges</h5>
-                            <p class="card-text">Beheer een overzicht van luxe horloges met merk, model, prijs en materiaal.</p>
+                            <h5 class="card-title"><i class="bi bi-clock"></i></i> Horloges</h5>
+                            <p class="card-text">Beheer een overzicht van horloges met merk, model en type.</p>
                             <a href="<?= URLROOT; ?>/HorlogesController/index" class="btn btn-primary">Bekijk Horloges</a>
                         </div>
                     </div>
@@ -48,9 +47,9 @@
                 <div class="col-6 mb-4">
                     <div class="card h-100">
                         <div class="card-body">
-                            <h5 class="card-title"><i class="bi bi-music-note-beamed"></i> Zangeressen</h5>
-                            <p class="card-text">Beheer een overzicht van de rijkste zangeressen ter wereld.</p>
-                            <a href="<?= URLROOT; ?>/ZangeressenController/index" class="btn btn-primary">Bekijk Zangeressen</a>
+                            <h5 class="card-title"><i class="bi bi-music-note"></i> Zangeressen</h5>
+                            <p class="card-text">Beheer een overzicht van zangeressen met merk, model en type.</p>
+                            <a href="<?= URLROOT; ?>/ZangeressenController/index" class="btn btn-primary">Bekijk Sneakers</a>
                         </div>
                     </div>
                 </div>

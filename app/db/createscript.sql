@@ -68,7 +68,7 @@ CREATE TABLE Sneakers
     ,Opmerking               VARCHAR(255)                            NULL            DEFAULT NULL
     ,DatumAangemaakt         DATETIME(6)                         NOT NULL            DEFAULT NOW(6)
     ,DatumGewijzigd          DATETIME(6)                         NOT NULL            DEFAULT NOW(6)
-    ,CONSTRAINT              PK_Smartphones_Id                   PRIMARY KEY         (Id)
+    ,CONSTRAINT              PK_Sneakers_Id                      PRIMARY KEY         (Id)
 ) ENGINE=InnoDB;
 
 INSERT INTO Sneakers

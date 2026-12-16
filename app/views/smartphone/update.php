@@ -1,66 +1,20 @@
 <?php require_once APPROOT . '/views/includes/header.php'; ?>
-
-<?php var_dump($_POST); ?>
-
 <div class="container">
-    <div class="row mt-4 d-flex justify-container-center">
-        <div class="col-6">
-            <h3 class="text-succes"><?php echo $data['title']; ?></h3>
-        </div>
-    </div>
-
-    <div class="row mt-3 d-<?= $data['display']; ?> justify-container-center">
-        <div class="col-6">
-            <div class="alert alert-<?= $data['color'] ?? 'success'; ?>" role="alert">
-                <?= $data['message']; ?>
-            </div>
-        </div>
-    </div>
-
-    <div class="row mt-3 d-flex justify-content-center">
-        <div class="col-6">
-            <form action="<?= URLROOT; ?>/SmartphoneController/update" method= "post">
-                <div class="mt3">
-                    <label for="merk" class="form-label">Merk</label>
-                     <input name="merk" type="text" class="form-control" id="merk" value="<?= $_POST['merk'] ?? $data['smartphone']->Merk; ?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="model" class="form-label">Model</label>
-                     <input name ="model" type="text" class="form-control" id="model" value="<?= $_POST['model'] ?? $data['smartphone']->Model; ?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="prijs" class="form-label">Prijs</label>
-                     <input name="prijs" type="number" min="0" max="9999" step="0.1" class="form-control" id="prijs" value="<?= $_POST['prijs'] ?? $data['smartphone']->Prijs; ?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="geheugen" class="form-label">geheugen (GB)</label>
-                     <input name="geheugen" type="number" min="0" max="4000" class="form-control" id="geheugen" value="<?= $_POST['geheugen'] ?? $data['smartphone']->Geheugen; ?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="besturingssysteem" class="form-label">besturingssysteem</label>
-                     <input name="besturingssysteem" type="text" class="form-control" id="besturingssysteem" value="<?= $_POST['besturingssysteem'] ?? $data['smartphone']->Besturingssysteem; ?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="schermgrootte" class="form-label">schermgrootte</label>
-                     <input name="schermgrootte" type="number" min="0" max="10" step="0.01" class="form-control" id="schermgrootte" value="<?= $_POST['schermgrootte'] ?? $data['smartphone']->Schermgrootte;?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="releasedatum" class="form-label">releasedatum</label>
-                     <input name="releasedatum" type="date" class="form-control" id="releasedatum" value="<?= $_POST['releasedatum'] ?? $data['smartphone']->Releasedatum; ?>" required>
-                </div>
-                <div class="mt3">
-                    <label for="megapixels" class="form-label">megapixels</label>
-                     <input name="megapixels" type="number" min="0" max="10000" class="form-control" id="megapixels" value="<?= $_POST['megapixels'] ?? $data['smartphone']->MegaPixels; ?>" required>
-                </div>
-                <input type="hidden" name="id" value="<?= $_POST['id'] ?? $data['smartphone']->Id ?>">
-                <div class="d-flex justify-centent-between mt-3 mb-5">
-                    <button type="submit" class="btn btn-primary">Verstuur</button>
-                    <a href="<?=  URLROOT; ?>/homepages/index" class="btn btn-outline-secondary">
-                        <i class="bi bi-arrow-left"></i> Terug naar de homepage
-                    </a>
-                </div>
-            </form>
-        </div>
-    </div>
+    <div class="row mt-4 justify-content-center"><div class="col-8"><h3><?= htmlspecialchars($data['title'], ENT_QUOTES, 'UTF-8'); ?></h3></div></div>
+    <?php if (!empty($data['errors'])): ?><div class="row justify-content-center"><div class="col-8"><div class="alert alert-danger"><ul class="mb-0"><?php foreach ($data['errors'] as $error): ?><li><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></li><?php endforeach; ?></ul></div></div></div><?php endif; ?>
+    <div class="row mt-3 justify-content-center"><div class="col-8">
+        <form action="<?= URLROOT; ?>/SmartphoneController/update/<?= (int)$data['smartphone']->Id; ?>" method="post">
+            <?php foreach (['merk' => 'Merk', 'model' => 'Model', 'prijs' => 'Prijs', 'geheugen' => 'Geheugen (GB)', 'besturingssysteem' => 'Besturingssysteem', 'schermgrootte' => 'Schermgrootte (inch)', 'releasedatum' => 'Releasedatum', 'megapixels' => 'Megapixels'] as $field => $label):
+                $property = $field === 'besturingssysteem' ? 'Besturingssysteem' : ($field === 'schermgrootte' ? 'Schermgrootte' : ($field === 'megapixels' ? 'MegaPixels' : ucfirst($field)));
+                $value = $_POST[$field] ?? $data['smartphone']->$property;
+                $numeric = in_array($field, ['prijs', 'geheugen', 'schermgrootte', 'megapixels'], true);
+            ?>
+            <div class="mb-3"><label for="<?= $field; ?>" class="form-label"><?= $label; ?></label>
+                <input name="<?= $field; ?>" id="<?= $field; ?>" type="<?= $field === 'releasedatum' ? 'date' : ($numeric ? 'number' : 'text'); ?>" class="form-control <?= isset($data['errors'][$field]) ? 'is-invalid' : ''; ?>" value="<?= htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8'); ?>" <?= $field === 'prijs' ? 'min="0" max="9999.99" step="0.01"' : ''; ?> <?= $field === 'geheugen' ? 'min="0" max="4000" step="1"' : ''; ?> <?= $field === 'schermgrootte' ? 'min="0" max="10" step="0.01"' : ''; ?> <?= $field === 'megapixels' ? 'min="0" max="999" step="1"' : ''; ?> required>
+                <?php if (isset($data['errors'][$field])): ?><div class="invalid-feedback"><?= htmlspecialchars($data['errors'][$field], ENT_QUOTES, 'UTF-8'); ?></div><?php endif; ?>
+            </div><?php endforeach; ?>
+            <button type="submit" class="btn btn-primary">Opslaan</button> <a href="<?= URLROOT; ?>/SmartphoneController/index" class="btn btn-outline-secondary">Terug</a>
+        </form>
+    </div></div>
 </div>
 <?php require APPROOT . '/views/includes/footer.php'; ?>

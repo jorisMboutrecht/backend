@@ -12,7 +12,7 @@ class Homepages extends BaseController
 
         $data = [
             'title' => 'Homepagina',
-            'laatsGebleven' => '8.1.6'
+            'laatsGebleven' => ''
         ];
 
         /**

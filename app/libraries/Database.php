@@ -43,8 +43,8 @@ class Database
              * aangemaakt met informatie over de error
              */
             // logger(__LINE__, __METHOD__, __FILE__, $e->getMessage());
-            echo "Op dit moment kunnen we u niet helpen... probeer het later nog eens";
-            header('Refresh:30; url=' .URLROOT . '/homepages/index');
+            http_response_code(500);
+            exit('De database is tijdelijk niet beschikbaar.');
         }
     }
 
